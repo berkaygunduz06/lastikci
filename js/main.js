@@ -9,6 +9,7 @@
     menuBtn.setAttribute('aria-expanded', 'false');
     mobileNav.classList.remove('is-open');
     mobileNav.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('menu-open');
   }
 
   function openMenu() {
@@ -16,6 +17,7 @@
     menuBtn.setAttribute('aria-expanded', 'true');
     mobileNav.classList.add('is-open');
     mobileNav.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('menu-open');
   }
 
   menuBtn.addEventListener('click', function () {
