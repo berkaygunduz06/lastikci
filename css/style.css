@@ -269,8 +269,10 @@ address {
   height: 100%;
   object-fit: cover;
   object-position: 50% 72%;
-  transform: scale(1.55);
+  transform: scale(1.28) translateZ(0);
   transform-origin: 50% 72%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .hero__overlay {
@@ -690,7 +692,7 @@ address {
   }
 
   .hero__bg img {
-    transform: scale(1.35);
+    transform: scale(1.15) translateZ(0);
     object-position: 50% 68%;
     transform-origin: 50% 68%;
   }
