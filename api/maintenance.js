@@ -4,7 +4,7 @@ import { json } from '../lib/http.js';
 import { safeEqual } from '../lib/auth.js';
 
 export default async function handler(request) {
-  if (request.method !== 'POST') {
+  if (!['GET', 'POST'].includes(request.method)) {
     return json(405, { error: 'Method not allowed' });
   }
 
