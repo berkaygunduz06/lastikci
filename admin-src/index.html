@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doğan Jant Lastik | Yönetim</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="wrap">
+    <section id="loginView" class="card">
+      <h1>Yönetim Girişi</h1>
+      <p>ADMIN_SECRET ile giriş yapın.</p>
+      <form id="loginForm">
+        <label>Gizli anahtar
+          <input type="password" id="secret" autocomplete="current-password" required>
+        </label>
+        <button type="submit">Giriş</button>
+        <p id="loginError" class="error" hidden></p>
+      </form>
+    </section>
+
+    <section id="appView" hidden>
+      <header class="top">
+        <h1>İzleme Paneli</h1>
+        <button type="button" id="logoutBtn">Çıkış</button>
+      </header>
+      <nav class="tabs" id="tabs">
+        <button data-tab="summary" class="active">Özet</button>
+        <button data-tab="visits">Ziyaretler</button>
+        <button data-tab="actors">Şüpheli aktörler</button>
+        <button data-tab="gclid">gclid çoğaltma</button>
+        <button data-tab="relay">Private Relay</button>
+        <button data-tab="conversions">Dönüşümler</button>
+        <button data-tab="blocked">Engellenenler</button>
+        <button data-tab="bots">Google botlar</button>
+        <button data-tab="allowlist">Beyaz liste</button>
+        <button data-tab="security">Güvenlik</button>
+        <button data-tab="ads">Google Ads</button>
+      </nav>
+      <section class="card" id="panel"></section>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>

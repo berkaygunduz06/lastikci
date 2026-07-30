@@ -880,3 +880,45 @@ address {
     height: 260px;
   }
 }
+
+/* Consent banner */
+#djl-consent {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  z-index: 400;
+}
+.djl-consent__card {
+  background: #111;
+  color: #fff;
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.28);
+}
+.djl-consent__card p {
+  margin: 0 0 12px;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+.djl-consent__actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.djl-consent__actions button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.djl-consent__actions button[data-consent='necessary'] {
+  background: #333;
+  color: #fff;
+}
+.djl-consent__primary {
+  background: #c8102e;
+  color: #fff;
+}

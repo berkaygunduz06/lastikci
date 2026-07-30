@@ -1,0 +1,22 @@
+{
+  "name": "dogan-jant-lastik",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint": "eslint .",
+    "build": "node scripts/build.mjs",
+    "generate:icloud-ranges": "node scripts/build-icloud-ranges.mjs",
+    "retention": "node scripts/run-retention.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.50.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.22.0"
+  }
+}
