@@ -128,6 +128,37 @@ export default async function handler(request) {
     });
   }
 
+  const listActions = {
+    actors: 'admin_list_actors',
+    gclid: 'admin_list_gclid_duplicates',
+    relay: 'admin_list_relay',
+    conversions: 'admin_list_conversions',
+    blocked: 'admin_list_blocked',
+    bots: 'admin_list_bots',
+    audit: 'admin_list_audit',
+  };
+
+  if (request.method === 'GET' && listActions[action]) {
+    const page = Number(url.searchParams.get('page') || 1);
+    const { data, error } = await supabase.rpc(listActions[action], {
+      p_site_id: config.siteId,
+      p_page: page,
+      p_page_size: 50,
+    });
+    if (error) return json(500, { error: `Unable to load ${action}` });
+    return json(200, { rows: data || [] });
+  }
+
+  if (request.method === 'GET' && action === 'rules') {
+    const ruleType = url.searchParams.get('type') || null;
+    const { data, error } = await supabase.rpc('admin_list_rules', {
+      p_site_id: config.siteId,
+      p_rule_type: ruleType,
+    });
+    if (error) return json(500, { error: 'Unable to load rules' });
+    return json(200, { rows: data || [] });
+  }
+
   if (request.method === 'POST') {
     let body;
     try {
@@ -155,6 +186,24 @@ export default async function handler(request) {
       await supabase.rpc('admin_audit', {
         p_site_id: config.siteId,
         p_action: `rule_${ruleType}`,
+        p_meta: { ipHash },
+      });
+      return json(200, { ok: true });
+    }
+
+    if (action === 'delete-rule') {
+      const ipHash = String(body.ipHash || '').trim();
+      const ruleType = body.ruleType === 'allow' ? 'allow' : 'quarantine';
+      if (!ipHash) return json(400, { error: 'ipHash required' });
+      const { error } = await supabase.rpc('admin_delete_ip_rule', {
+        p_site_id: config.siteId,
+        p_ip_hash: ipHash,
+        p_rule_type: ruleType,
+      });
+      if (error) return json(500, { error: 'Unable to delete rule' });
+      await supabase.rpc('admin_audit', {
+        p_site_id: config.siteId,
+        p_action: `rule_delete_${ruleType}`,
         p_meta: { ipHash },
       });
       return json(200, { ok: true });
