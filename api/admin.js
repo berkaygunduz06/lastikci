@@ -14,6 +14,7 @@ import {
 } from '../lib/ads-export.js';
 import { decryptAes256Gcm, hmacSha256 } from '../lib/crypto.js';
 import { json, text, readLimitedBody } from '../lib/http.js';
+import { asNodeHandler } from '../lib/node-handler.js';
 import { parseJsonBody } from '../lib/validation.js';
 
 function getCookie(request, name) {
@@ -42,7 +43,7 @@ async function requireAdmin(request, config) {
   return session;
 }
 
-export default async function handler(request) {
+async function handler(request) {
   let config;
   try {
     config = loadConfig(process.env);
@@ -212,3 +213,5 @@ export default async function handler(request) {
 
   return json(404, { error: 'Unknown action' });
 }
+
+export default asNodeHandler(handler);

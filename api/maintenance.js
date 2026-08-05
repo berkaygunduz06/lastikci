@@ -2,8 +2,9 @@ import { loadConfig } from '../lib/config.js';
 import { createSupabaseAdmin } from '../lib/supabase-server.js';
 import { json } from '../lib/http.js';
 import { safeEqual } from '../lib/auth.js';
+import { asNodeHandler } from '../lib/node-handler.js';
 
-export default async function handler(request) {
+async function handler(request) {
   if (!['GET', 'POST'].includes(request.method)) {
     return json(405, { error: 'Method not allowed' });
   }
@@ -33,3 +34,5 @@ export default async function handler(request) {
 
   return json(200, { ok: true, result: data || {} });
 }
+
+export default asNodeHandler(handler);

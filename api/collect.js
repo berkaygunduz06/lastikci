@@ -12,6 +12,7 @@ import {
 } from '../lib/http.js';
 import { parseJsonBody } from '../lib/validation.js';
 import { hmacSha256 } from '../lib/crypto.js';
+import { asNodeHandler } from '../lib/node-handler.js';
 
 let relayLookup;
 let botVerifier;
@@ -30,7 +31,7 @@ function getBotVerifier() {
   return botVerifier;
 }
 
-export default async function handler(request) {
+async function handler(request) {
   if (request.method === 'OPTIONS') {
     return json(204, {});
   }
@@ -119,3 +120,5 @@ export default async function handler(request) {
     return json(500, { error: 'Unable to process event' });
   }
 }
+
+export default asNodeHandler(handler);

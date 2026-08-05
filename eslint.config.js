@@ -19,6 +19,8 @@ export default [
         URL: 'readonly',
         URLSearchParams: 'readonly',
         Response: 'readonly',
+        Request: 'readonly',
+        Headers: 'readonly',
         fetch: 'readonly',
         Blob: 'readonly',
         document: 'readonly',
